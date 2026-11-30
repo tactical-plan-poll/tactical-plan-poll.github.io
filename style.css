@@ -71,3 +71,14 @@ body:has(main.participant) footer{display:none}
 .display .option{text-align:center}
 .display .answer-meter{text-align:left}
 @media(max-width:600px){.display .countdown{width:112px;min-height:112px}.display .countdown strong{font-size:50px}}
+
+/* Make the closed state clear while celebrating the audience's choice. */
+.countdown.clock-closed,.participant .countdown.clock-closed,.display .countdown.clock-closed{background:#6b6d70;color:#fff;box-shadow:none;animation:none}
+.options-closed .option:disabled{background:#edf0f3;color:#7b8590;border-color:#d7dde3;opacity:1;cursor:not-allowed}
+.options-closed .option:disabled b{background:#dce1e6;color:#68737d}
+.options-closed .option:disabled .result{color:#7b8590}.options-closed .option:disabled .bar{background:#aeb8c2}
+.options-closed .option.crowd-favorite:disabled,.participant .options-closed .option.crowd-favorite:disabled{background:#fff8d9;color:#142c4d;border:3px solid #e5b800;box-shadow:0 0 0 4px #ffe98777,0 8px 22px #caa10033;position:relative;overflow:visible;animation:favorite-cheer 1.3s ease-in-out 3}
+.options-closed .option.crowd-favorite:disabled b{background:#024ad8;color:white}.options-closed .option.crowd-favorite:disabled .result{color:#024ad8}.options-closed .option.crowd-favorite:disabled .bar{background:#024ad8}
+.favorite-label{display:block;clear:both;margin-top:8px;color:#795b00;font-size:10px;font-weight:700;letter-spacing:.08em}
+@keyframes favorite-cheer{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.options-closed .option.crowd-favorite:disabled{animation:none}}
