@@ -84,3 +84,7 @@ body:has(main.participant) footer{display:none}
 @media(prefers-reduced-motion:reduce){.options-closed .option.crowd-favorite:disabled{animation:none}}
 
 .stop-voting{background:#6b6d70;color:#fff}.stop-voting:not(:disabled):hover{background:#4f5154}
+
+.display .picture-stage.host-left .thinking-host{left:0;right:auto;translate:-50% 0}
+.presenter .btn.question-active{background:#024ad8;color:#fff;box-shadow:0 0 0 3px #024ad833}
+@media(max-width:760px){.display .picture-stage.host-left .thinking-host{translate:-25% 0}}
