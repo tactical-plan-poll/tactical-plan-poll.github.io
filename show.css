@@ -3,3 +3,11 @@
 .slide-frame img.slide-fade{animation:slide-appear .45s ease both}@keyframes slide-appear{from{opacity:0}to{opacity:1}}
 .show-option.correct{background:#e4f7e9;border:2px solid #208449;color:#164c2b}.show-option.correct .show-track div{background:#208449}.show-option.incorrect{background:#fff0f0;border-color:#eabcbc;color:#8c4444}.show-option.incorrect .show-track div{background:#d98f8f}.correct-label{color:#208449}.correct-summary{display:flex;align-items:baseline;gap:7px;padding:8px 12px;margin:8px 0;border-radius:10px;background:#dff5e6;color:#176838;font-size:11px;font-weight:700}.correct-summary strong{font-size:30px}.join-show #show-qr{flex:0 0 130px}.control-card select{width:100%;padding:10px;border:1px solid #cadce5;border-radius:8px;font:inherit;margin:6px 0 10px;background:white}
 @media(prefers-reduced-motion:reduce){.slide-frame img.slide-fade{animation:none}}
+
+/* Animated show host, anchored to the lower left of the slide. */
+.slide-frame{position:relative}.show-host{position:absolute;bottom:2%;left:0;width:clamp(115px,14vw,210px);aspect-ratio:1;pointer-events:none;animation:show-host-bounce 2s ease-in-out infinite}.show-host[hidden]{display:none}.show-host img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.show-host .show-blink{opacity:0;animation:show-host-blink 3s infinite}.show-host.ended{animation:none}@keyframes show-host-bounce{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}@keyframes show-host-blink{0%,43%,47%,100%{opacity:0}44%,46%{opacity:1}}
+.join-show #show-qr{flex:0 0 170px}.join-show #show-qr img,.join-show #show-qr canvas{max-width:100%;height:auto}
+@media(max-width:1000px){.join-show{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.show-host,.show-host .show-blink{animation:none}}
+
+.control-card .control-actions{margin:20px 0;min-height:44px}.control-details{margin-top:20px}

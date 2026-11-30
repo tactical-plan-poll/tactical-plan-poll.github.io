@@ -88,3 +88,5 @@ body:has(main.participant) footer{display:none}
 .display .picture-stage.host-left .thinking-host{left:0;right:auto;translate:-50% 0}
 .presenter .btn.question-active{background:#024ad8;color:#fff;box-shadow:0 0 0 3px #024ad833}
 @media(max-width:760px){.display .picture-stage.host-left .thinking-host{translate:-25% 0}}
+
+.correct-answer{display:block;width:100%;padding:12px;border:1px solid #cadce5;border-radius:8px;font:inherit;margin:5px 0 12px;background:#fff}
