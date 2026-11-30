@@ -82,3 +82,5 @@ body:has(main.participant) footer{display:none}
 .favorite-label{display:block;clear:both;margin-top:8px;color:#795b00;font-size:10px;font-weight:700;letter-spacing:.08em}
 @keyframes favorite-cheer{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
 @media(prefers-reduced-motion:reduce){.options-closed .option.crowd-favorite:disabled{animation:none}}
+
+.stop-voting{background:#6b6d70;color:#fff}.stop-voting:not(:disabled):hover{background:#4f5154}
