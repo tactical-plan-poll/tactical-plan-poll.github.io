@@ -90,3 +90,5 @@ body:has(main.participant) footer{display:none}
 @media(max-width:760px){.display .picture-stage.host-left .thinking-host{translate:-25% 0}}
 
 .correct-answer{display:block;width:100%;padding:12px;border:1px solid #cadce5;border-radius:8px;font:inherit;margin:5px 0 12px;background:#fff}
+
+.connection-alert{margin:22px auto;padding:20px;max-width:620px;border:2px solid #024ad8;border-radius:16px;background:#eaf0ff;color:#172738;text-align:center}.connection-alert[hidden]{display:none}.connection-alert strong{color:#024ad8;font-size:21px}.connection-alert p{margin:10px 0 0;line-height:1.45}
