@@ -1,39 +1,28 @@
-# Set up your live poll without installing software
+# HP UAV Technology Group – Insights: setup
 
-You need a GitHub account, a Google account, and a browser. Allow time to test before the meeting. The free Firebase Realtime Database plan allows **100 simultaneous connections total**, including the presenter and any extra browser tabs. Plan for at most 99 attendee connections with one presenter, and leave some room for reconnects. If you expect 100 attendees at once, this free plan is too small. Firebase may also limit bursts of anonymous sign-ups from the same network; test using the venue network. If a limit is reached, attendees may be unable to connect.
+This package gives visitors an independent, mobile-friendly survey. It includes a local results viewer for JSON exports. Visitors do not enter credentials; Firebase assigns an anonymous technical identity in the background. The survey stores the visitor device’s calendar date, answers and an anonymous identity, not a name or company. Written responses may contain identifying information, and dates can enable identification when combined with other records. Firebase and hosting providers may process connection data; review your organization's privacy requirements before publishing.
 
-## 1. Create the Firebase project
+## 1. Set up Firebase
 
-1. Visit https://console.firebase.google.com/ and sign in with your Google account.
-2. Select **Create a project** and name it, for example, `meeting-poll`. Follow the prompts. Analytics is not needed. Keep the free **Spark** plan; do not add billing.
-3. In the project overview, select the web icon `</>` to add a web app. Give it a name. Firebase Hosting is not needed. Register the app and leave the Firebase configuration screen open. You will copy the configuration later.
-4. Go to **Build → Authentication → Get started → Sign-in method**. Enable **Anonymous** and **Email/Password**. Participants are signed in anonymously in the background; they do not create accounts or enter credentials.
-5. Under **Authentication → Users**, select **Add user** and create your presenter email and a strong password. Copy the user's **User UID** from the list; you need it for the security rules. Keep your password private.
-6. Go to **Build → Realtime Database → Create database**, choose a location, and start in **locked mode**. Note the database URL displayed at the top of the Data tab, e.g. `https://your-project-default-rtdb...firebaseio.com` or `https://your-project...firebasedatabase.app`.
-7. Open the **Rules** tab. Open `database-rules.json` from this folder in a text editor, copy its entire contents into the rules editor, and replace `REPLACE_WITH_PRESENTER_UID` with the UID copied in step 5. Click **Publish**. The rules let the presenter manage the poll and each participant submit one answer per question. Responses are readable by poll participants; do not collect sensitive information.
+Use a separate Firebase project/database for this survey. The included config.js comes from the previous poll and points at its existing Firebase project: replace it with your new web app configuration. Do not overwrite your existing database's rules: the supplied rules deny other application paths and would break the old poll.
 
-## 2. Add your Firebase configuration
+1. In Firebase, create a project and register a web app. Create a Realtime Database in locked mode, and enable Authentication > Sign-in method > Anonymous.
+2. Copy your web app's Firebase configuration into config.js, including the Realtime Database databaseURL from the database screen. No administrator password or service account key belongs in this file. Firebase web configuration is public; database rules protect the data.
+3. In the new database's Rules tab, paste database-rules.json and publish it. These rules allow an authenticated anonymous visitor to create one response under their own identity, and prevent app clients from reading responses. They do not prevent abuse or validate every answer; do not use this as a secure election. Firebase console access is controlled through your Google/Firebase permissions.
+4. Firebase may limit anonymous account creation, simultaneous connections or usage, particularly on shared networks. Test with several phones on the actual lab network and check your project's quotas.
 
-1. In Firebase, open **Project settings → General**, scroll down to your web app, and find the `firebaseConfig` object. You can return to it at any time.
-2. Open `config.js` from this folder in a plain text editor such as Notepad. Copy the entries inside Firebase's `firebaseConfig = { ... }` into the braces in this file. Do not paste the surrounding `const firebaseConfig =` or script tags.
-3. Ensure there is a `databaseURL` entry using the URL from step 1.6, even if Firebase's snippet does not include it. For example, put a comma after the preceding entry and add `databaseURL: "https://YOUR-DATABASE-URL"` inside the braces. Save the file. Firebase's web configuration is intended to be public; your security rules protect the data. Never put your presenter password in the file.
+## 2. Publish on GitHub Pages
 
-## 3. Publish with GitHub Pages
+1. Create a new GitHub repository. Upload index.html, style.css, app.js, config.js, hp-logo.webp and the two TTF files to the repository root. Do not upload exports containing responses. The results files can stay on your own computer.
+2. In repository Settings > Pages, deploy from the main branch and root folder. Use the resulting HTTPS address as the survey link.
+3. Add the GitHub Pages domain (for example YOUR-USERNAME.github.io) to Firebase Authentication > Settings > Authorized domains.
+4. Create a QR code pointing to the exact GitHub Pages survey URL, and test the code with a phone. A QR code cannot be made until the final address is known.
+5. Test a complete response, offline/error behavior, and the Firebase export before inviting visitors. A given browser's anonymous Firebase identity can submit once. Another browser, device or cleared browser data can submit again; this is not duplicate-proof. For another respondent on a shared device, use a fresh private browser session.
 
-1. At https://github.com/new, create a new **public** repository, for example `meeting-poll`. GitHub Free supports Pages for public repositories. Public means anyone can see the files, so do not include confidential information.
-2. On the repository page, select **Add file → Upload files**. Drag in `index.html`, `style.css`, `app.js`, and your edited `config.js` from the `github-poll` folder. Upload them directly at the repository root, not inside another folder. Select **Commit changes**.
-3. Go to **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save. Wait a few minutes and refresh; GitHub will display your site address.
-4. In Firebase **Authentication → Settings → Authorized domains**, add your GitHub Pages domain, normally `YOUR-USERNAME.github.io` (only the domain, not `https://` or the repository path).
+## 3. Review results
 
-## 4. Set up and run the meeting
+1. In Firebase Realtime Database, select the insightsResponses node and choose Export JSON. You can also export the whole database. Keep exports private.
+2. On your computer, keep results.html, results.js, style.css, the logo and the two font files together. Open results.html and choose the downloaded JSON. Filtering and charts run locally in your browser. Use Download CSV to export individual responses for further analysis. The viewer does not upload data.
+3. The date comes from the visitor’s device and may be inaccurate if its clock is incorrect. No submission time is stored. Dates and written comments can enable identification. Manage and delete stored data according to your organization's retention policy.
 
-1. Open your GitHub Pages address with `?presenter` appended, for example `https://YOUR-USERNAME.github.io/meeting-poll/?presenter`.
-2. Sign in with the presenter email and password created above. Open **Edit poll & reset votes**, enter your title, five questions, and four answers each, then save. Saving starts a new poll; previous responses are no longer displayed.
-3. Show the presenter screen to your audience. The QR code and link open the participant page. Participants need no login. They should use one browser tab each.
-4. Press **Q1** to open the first question. Results update automatically on the presenter screen. Press **Close voting**, then choose the next question. Repeat for all five.
-5. Test using several phones and the actual meeting network beforehand. On the free plan, avoid approaching 100 connected devices or tabs. Firebase can reject connections at the limit. If QR code doesn't display, use the link; the QR library is loaded from cdnjs.
-
-## Privacy and branding
-
-The included HP-style mark is a text placeholder, not an official asset, and Arial is a fallback. Replace them with approved HP assets and licensed fonts. The site is public; questions and anonymous votes are visible to connected users and the repository files are public. Votes are linked to anonymous Firebase identities, not names; this is a friendly poll, not a verified election. Participants can potentially vote again using another browser or after resetting their browser data. Old responses remain in Firebase until you delete them in the database console. Check your organization's rules before using personal accounts or sharing meeting content.
-
+Notes: Question 1 requires all six unique ranks. If Other does not apply, rank it last. Question 2 requires one choice; 'do not currently use' is mutually exclusive with other choices. Question 3 accepts zero or more unique, consecutive ranks from 1, plus the independent production-technology checkbox. Text questions are optional. The rules enforce write-once access and a date field, but not the complete survey structure or protection against automated spam.
